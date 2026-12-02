@@ -10,7 +10,11 @@ from .checks import run_target
 
 def read_targets_file(path: str) -> list[str]:
     lines = Path(path).read_text().splitlines()
-    return [line.strip() for line in lines if line.strip() and not line.strip().startswith("#")]
+    return [
+        line.strip()
+        for line in lines
+        if line.strip() and not line.strip().startswith("#")
+    ]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -19,9 +23,15 @@ def build_parser() -> argparse.ArgumentParser:
         description="Check URLs and TCP ports and report their status.",
         epilog="Exit codes: 0 all up, 1 something down, 2 bad input.",
     )
-    parser.add_argument("targets", nargs="*", help="http://..., https://... or tcp:HOST:PORT")
-    parser.add_argument("-f", "--file", help="read targets from a file, one per line (# for comments)")
-    parser.add_argument("-t", "--timeout", type=float, default=5.0, help="seconds per check (default 5)")
+    parser.add_argument(
+        "targets", nargs="*", help="http://..., https://... or tcp:HOST:PORT"
+    )
+    parser.add_argument(
+        "-f", "--file", help="read targets from a file, one per line (# for comments)"
+    )
+    parser.add_argument(
+        "-t", "--timeout", type=float, default=5.0, help="seconds per check (default 5)"
+    )
     parser.add_argument("--json", action="store_true", help="print results as JSON")
     return parser
 

@@ -31,7 +31,15 @@ def test_http_refused_is_down(closed_port):
 
 @pytest.mark.parametrize(
     "bad",
-    ["hello", "ftp://example.com", "tcp:host", "tcp::80", "tcp:host:0", "tcp:host:99999", "tcp:host:abc"],
+    [
+        "hello",
+        "ftp://example.com",
+        "tcp:host",
+        "tcp::80",
+        "tcp:host:0",
+        "tcp:host:99999",
+        "tcp:host:abc",
+    ],
 )
 def test_run_target_rejects_bad_input(bad):
     with pytest.raises(ValueError):

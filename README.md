@@ -1,5 +1,8 @@
 # uptime-checker-cli
 
+![CI](https://github.com/devcodos/uptime-checker-cli/actions/workflows/ci.yml/badge.svg)
+![Gitleaks](https://github.com/devcodos/uptime-checker-cli/actions/workflows/gitleaks.yml/badge.svg)
+
 Python CLI that checks URLs and TCP ports and reports their status. Standard library only; `pytest` for the tests.
 
 ## Usage
